@@ -23,9 +23,7 @@ describe("sva", () => {
 
     test("should apply single variant", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           color: {
             red: { backgroundColor: "red" },
@@ -43,28 +41,17 @@ describe("sva", () => {
     });
 
     test("should work without base styles", () => {
-      const styles = sva(() => ({
-        variants: {
-          color: {
-            red: { backgroundColor: "red" },
-          },
-        },
-      }));
-
+      const styles = sva(() => ({ variants: { color: { red: { backgroundColor: "red" } } } }));
       const result = styles({ color: "red" }, { ctx: undefined });
 
-      expect(result).toEqual({
-        backgroundColor: "red",
-      });
+      expect(result).toEqual({ backgroundColor: "red" });
     });
   });
 
   describe("variant combinations", () => {
     test("should apply multiple variants", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           color: {
             red: { backgroundColor: "red" },
@@ -77,7 +64,10 @@ describe("sva", () => {
         },
       }));
 
-      const result = styles({ color: "red", size: "large" }, { ctx: undefined });
+      const result = styles({
+        color: "red",
+        size: "large",
+      }, { ctx: undefined });
 
       expect(result).toEqual({
         padding: 10,
@@ -88,20 +78,22 @@ describe("sva", () => {
 
     test("should handle variant override conflicts", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           variant1: {
-            a: { backgroundColor: "red", color: "white" },
+            a: {
+              backgroundColor: "red",
+              color: "white",
+            },
           },
-          variant2: {
-            b: { backgroundColor: "blue" },
-          },
+          variant2: { b: { backgroundColor: "blue" } },
         },
       }));
 
-      const result = styles({ variant1: "a", variant2: "b" }, { ctx: undefined });
+      const result = styles({
+        variant1: "a",
+        variant2: "b",
+      }, { ctx: undefined });
 
       expect(result).toEqual({
         padding: 10,
@@ -114,9 +106,7 @@ describe("sva", () => {
   describe("boolean variants", () => {
     test("should handle true boolean variant", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           disabled: {
             true: { opacity: 0.5 },
@@ -135,9 +125,7 @@ describe("sva", () => {
 
     test("should handle false boolean variant", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           disabled: {
             true: { opacity: 0.5 },
@@ -156,9 +144,7 @@ describe("sva", () => {
 
     test("should default to false when boolean variant is undefined", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           disabled: {
             true: { opacity: 0.5 },
@@ -177,9 +163,7 @@ describe("sva", () => {
 
     test("should handle null boolean variant as false", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           disabled: {
             true: { opacity: 0.5 },
@@ -200,9 +184,7 @@ describe("sva", () => {
   describe("ctx support", () => {
     test("should pass ctx to variant function", () => {
       const styles = sva((ctx) => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           color: {
             primary: { backgroundColor: ctx?.colors?.primary ?? "blue" },
@@ -228,14 +210,8 @@ describe("sva", () => {
 
     test("should use default values when ctx is undefined", () => {
       const styles = sva((ctx) => ({
-        base: {
-          padding: 10,
-        },
-        variants: {
-          color: {
-            primary: { backgroundColor: ctx?.colors?.primary ?? "blue" },
-          },
-        },
+        base: { padding: 10 },
+        variants: { color: { primary: { backgroundColor: ctx?.colors?.primary ?? "blue" } } },
       }));
 
       const result = styles({ color: "primary" }, { ctx: undefined });
@@ -254,20 +230,16 @@ describe("sva", () => {
           padding: 10,
           backgroundColor: "red",
         },
-        variants: {
-          size: {
-            small: { fontSize: 12 },
-          },
-        },
+        variants: { size: { small: { fontSize: 12 } } },
       }));
 
-      const result = styles(
-        { size: "small" },
-        {
-          ctx: undefined,
-          style: { backgroundColor: "blue", color: "white" },
+      const result = styles({ size: "small" }, {
+        ctx: undefined,
+        style: {
+          backgroundColor: "blue",
+          color: "white",
         },
-      );
+      });
 
       expect(result).toEqual({
         padding: 10,
@@ -279,46 +251,35 @@ describe("sva", () => {
 
     test("should work with undefined style override", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {},
       }));
 
-      const result = styles({}, { ctx: undefined, style: undefined });
-
-      expect(result).toEqual({
-        padding: 10,
+      const result = styles({}, {
+        ctx: undefined,
+        style: undefined,
       });
+
+      expect(result).toEqual({ padding: 10 });
     });
   });
 
   describe("edge cases", () => {
     test("should handle missing variant key gracefully", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
-        variants: {
-          color: {
-            red: { backgroundColor: "red" },
-          },
-        },
+        base: { padding: 10 },
+        variants: { color: { red: { backgroundColor: "red" } } },
       }));
 
       // @ts-expect-error - Testing invalid variant value
       const result = styles({ color: "nonexistent" }, { ctx: undefined });
 
-      expect(result).toEqual({
-        padding: 10,
-      });
+      expect(result).toEqual({ padding: 10 });
     });
 
     test("should handle undefined variant value", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           color: {
             red: { backgroundColor: "red" },
@@ -329,16 +290,12 @@ describe("sva", () => {
 
       const result = styles({ color: undefined }, { ctx: undefined });
 
-      expect(result).toEqual({
-        padding: 10,
-      });
+      expect(result).toEqual({ padding: 10 });
     });
 
     test("should handle null variant value", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {
           color: {
             red: { backgroundColor: "red" },
@@ -349,24 +306,18 @@ describe("sva", () => {
 
       const result = styles({ color: null }, { ctx: undefined });
 
-      expect(result).toEqual({
-        padding: 10,
-      });
+      expect(result).toEqual({ padding: 10 });
     });
 
     test("should handle empty variants object", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
+        base: { padding: 10 },
         variants: {},
       }));
 
       const result = styles({}, { ctx: undefined });
 
-      expect(result).toEqual({
-        padding: 10,
-      });
+      expect(result).toEqual({ padding: 10 });
     });
   });
 
@@ -382,12 +333,8 @@ describe("sva", () => {
         },
         variants: {
           variant: {
-            primary: {
-              backgroundColor: ctx?.colors?.primary ?? "#007AFF",
-            },
-            secondary: {
-              backgroundColor: ctx?.colors?.secondary ?? "#6C757D",
-            },
+            primary: { backgroundColor: ctx?.colors?.primary ?? "#007AFF" },
+            secondary: { backgroundColor: ctx?.colors?.secondary ?? "#6C757D" },
             outline: {
               borderWidth: 1,
               borderColor: ctx?.colors?.primary ?? "#007AFF",
@@ -409,9 +356,7 @@ describe("sva", () => {
             },
           },
           disabled: {
-            true: {
-              opacity: 0.5,
-            },
+            true: { opacity: 0.5 },
             false: {},
           },
         },
@@ -424,7 +369,11 @@ describe("sva", () => {
         },
       };
 
-      const result = buttonStyles({ variant: "primary", size: "large", disabled: false }, { ctx });
+      const result = buttonStyles({
+        variant: "primary",
+        size: "large",
+        disabled: false,
+      }, { ctx });
 
       expect(result).toEqual({
         paddingHorizontal: 20,
@@ -475,25 +424,16 @@ describe("sva", () => {
 
     test("should allow optional variant props", () => {
       const styles = sva(() => ({
-        base: {
-          padding: 10,
-        },
-        variants: {
-          color: {
-            red: { backgroundColor: "red" },
-          },
-        },
+        base: { padding: 10 },
+        variants: { color: { red: { backgroundColor: "red" } } },
       }));
 
       type Props = VariantProps<typeof styles>;
 
       const props: Props = {};
-
       const result = styles(props, { ctx: undefined });
 
-      expect(result).toEqual({
-        padding: 10,
-      });
+      expect(result).toEqual({ padding: 10 });
     });
   });
 });

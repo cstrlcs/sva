@@ -9,23 +9,21 @@
     "theme",
     "variants"
   ],
-  "license": "MIT",
-  "author": "Lucas Castro (https://github.com/cstrlcs/)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/cstrlcs/sva.git"
   },
-  "files": [
-    "dist"
-  ],
+  "license": "MIT",
+  "author": "Lucas Castro (https://github.com/cstrlcs/)",
   "type": "module",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
   "scripts": {
     "build:js": "bun build src/index.ts --outdir dist --target bun --external typescript --external react-native --minify",
     "build:dts": "tsc -p tsconfig.build.json",
@@ -45,7 +43,5 @@
     "react-native": "latest",
     "typescript": "latest"
   },
-  "peerDependencies": {
-    "react-native": "*"
-  }
+  "peerDependencies": { "react-native": "*" }
 }

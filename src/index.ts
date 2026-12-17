@@ -4,7 +4,6 @@ type Style = ViewStyle | ImageStyle | TextStyle;
 type StylePart = Partial<Style>;
 type StyleInput = StyleProp<StylePart>;
 type StyleArg = StyleInput | StyleInput[];
-
 type Variant = Record<string, Record<string, StylePart>>;
 
 interface VariantsSchema<V extends Variant = Variant> {
@@ -21,13 +20,10 @@ type VariantValues<V extends Variant> = Readonly<{
 
 type ThemeableFunction<V extends Variant> = (ctx: any) => VariantsSchema<V>;
 
-type ApplyFunction<V extends Variant> = (
-  values: VariantValues<V>,
-  options: {
-    readonly ctx?: unknown;
-    readonly style?: StyleInput;
-  },
-) => StylePart;
+type ApplyFunction<V extends Variant> = (values: VariantValues<V>, options: {
+  readonly ctx?: unknown;
+  readonly style?: StyleInput;
+}) => StylePart;
 
 type ExtractVariants<T> = {
   [K in keyof T]: StringToBoolean<keyof T[K] & string>;
@@ -37,8 +33,7 @@ type ParsedVariants<T> = {
   [K in keyof T]?: T[K] | null | undefined;
 };
 
-export type VariantProps<F extends ApplyFunction<any>> =
-  F extends ApplyFunction<infer Variants> ? ParsedVariants<ExtractVariants<Variants>> : never;
+export type VariantProps<F extends ApplyFunction<any>> = F extends ApplyFunction<infer Variants> ? ParsedVariants<ExtractVariants<Variants>> : never;
 
 function flattenStyle(style: StyleArg): StylePart | undefined {
   if (style === null || typeof style !== "object") {
@@ -65,16 +60,13 @@ function flattenStyle(style: StyleArg): StylePart | undefined {
 export function sva<V extends Variant>(function_: ThemeableFunction<V>): ApplyFunction<V> {
   return (values, options): StylePart => {
     const { ctx, style } = options;
-
     const { base, variants } = function_(ctx);
     const variantStyles: StylePart[] = [];
 
     for (const variant of Object.keys(variants) as (keyof V)[]) {
       const optionsForVariant = variants[variant];
-
       const v = values[variant];
       const key: string = v == null ? "false" : String(v);
-
       const choice = optionsForVariant![key];
 
       if (!choice) {
@@ -84,6 +76,10 @@ export function sva<V extends Variant>(function_: ThemeableFunction<V>): ApplyFu
       variantStyles.push(choice);
     }
 
-    return flattenStyle([base, ...variantStyles, style] as StyleArg) ?? {};
+    return flattenStyle([
+      base,
+      ...variantStyles,
+      style,
+    ] as StyleArg) ?? {};
   };
 }
